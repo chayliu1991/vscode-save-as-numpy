@@ -1,0 +1,65 @@
+{
+  "name": "save-as-numpy",
+  "displayName": "Save as Numpy",
+  "description": "Save selected Python variable as .npy file during debugging sessions.",
+  "version": "0.1.0",
+  "publisher": "yourname",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#3d90ce",
+    "theme": "dark"
+  },
+  "categories": ["Other", "Debuggers", "Machine Learning"],
+  "activationEvents": [
+    "onLanguage:python",
+    "onDebugResolve:python"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "saveAsNumpy.saveSelected",
+        "title": "Save as Numpy",
+        "category": "Python",
+        "icon": "$(save)"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "saveAsNumpy.saveSelected",
+          "when": "resourceExtname == '.py' && debugActive",
+          "group": "debug@1"
+        }
+      ]
+    }
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/vscode": "^1.80.0",
+    "@types/node": "18.x",
+    "typescript": "^5.0.0",
+    "ts-loader": "^9.4.0",
+    "webpack": "^5.88.0",
+    "webpack-cli": "^5.1.0",
+    "vsce": "^2.15.0"
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package --no-dependencies --force"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/chayliu1991/vscode-save-as-numpy.git"
+  },
+  "homepage": "https://github.com/chayliu1991/vscode-save-as-numpy",
+  "bugs": {
+    "url": "https://github.com/chayliu1991/vscode-save-as-numpy/issues"
+  }
+}
